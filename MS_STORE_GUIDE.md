@@ -4,7 +4,7 @@
 2026-12-05 기준 Microsoft Learn 문서와 Partner Center 화면을 확인해 작성했고, 실제 배포·검증 결과를 함께 적었다.
 
 > **한 줄 요약**
-> 웹앱 배포와 PWA 요건은 **끝났고 검증도 통과**했다(라이브 25항목 전부 PASS).
+> 웹앱 배포와 PWA 요건은 **끝났고 검증도 통과**했다(배포본 28항목 전부 PASS).
 > 남은 일은 **① PWABuilder에서 `.msixbundle` 생성 → ② Partner Center 제출(가격·속성·등급·패키지·목록)** 두 가지다.
 > 개인 개발자 등록은 **2025-09부터 무료**(기존 $19 폐지, 신분증+셀피 인증)다.
 
@@ -324,7 +324,7 @@ python3 store-assets/render_previews.py ms_store # 합성 스크린샷
 
 | 항목 | 값 |
 | --- | --- |
-| 소스(main) | 커밋 `5c8f87e` — PWA 구성 + 서비스 워커 인라인 등록 + narrow 스크린샷 |
+| 소스(main) | `622e72d`(PWA 구성) → `5c8f87e`(서비스 워커 인라인 등록·narrow 스크린샷) → `430628b`(이 문서) |
 | 배포(gh-pages) | `dist/` 강제 푸시, Pages `status: built` |
 | 라이브 | https://mspetter0.github.io/tossgame/ |
 
