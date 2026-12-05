@@ -1,0 +1,16 @@
+{
+  "url": "https://mspetter0.github.io/tossgame/",
+  "name": "브레인 펄스 60",
+  "packageId": "4135CF60.60",
+  "version": "1.0.1.0",
+  "classicVersion": "1.0.0.0",
+  "publisher": {
+    "displayName": "임민수",
+    "commonName": "CN=4958BF0B-0CC0-42A2-8C66-40435DA683E8"
+  },
+  "iconUrl": "https://mspetter0.github.io/tossgame/icons/icon-512.png",
+  "iconBackgroundColor": "transparent",
+  "language": "ko",
+  "deviceFamilies": ["Desktop"],
+  "enableWebAppUriHandler": true
+}

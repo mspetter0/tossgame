@@ -57,6 +57,25 @@
 | `store-assets/logo_600x600.png` | 600×600 PNG | 앱 로고 — 토스 블루 오브 + `60` + 민트 펄스 라인, 궤도 링 |
 | `store-assets/thumbnail_1932x828.png` | 1932×828 PNG | 노출 썸네일 — 브랜드·`60초 두뇌·순발력 챌린지` + 4개 미니게임 카드 + 두뇌 리포트 카드(등급 A·298점·상위 5%·레이더·영역별 바) |
 
+### 미리보기 및 스크린샷 (앱인토스 콘솔 2단계)
+
+세로 636×1048 4장 + 가로 1504×741 1장, RGB PNG(투명 없음). `downloads/`에도 같은 파일이 복사되어 있다.
+
+| 파일 | 규격 | 내용 |
+| --- | --- | --- |
+| `store-assets/toss_preview_1_home_636x1048.png` | 636×1048 | 「하루 60초, 내 두뇌 순위는?」 + 홈 화면(오늘 최고 363점·연속 1일) |
+| `store-assets/toss_preview_2_play_636x1048.png` | 636×1048 | 「4가지 두뇌·순발력 챌린지」 + 색깔 함정 인게임(정답 6·콤보 6) |
+| `store-assets/toss_preview_3_result_636x1048.png` | 636×1048 | 「4가지 영역 정밀 두뇌 리포트」 + S+ 363점·레이더·영역별 바 |
+| `store-assets/toss_preview_4_share_636x1048.png` | 636×1048 | 「오늘의 랭킹 & 결과 카드 공유」 + NEW BEST 결과 카드 원본 |
+| `store-assets/toss_preview_wide_1504x741.png` | 1504×741 | 가로 통합 — 좌측 타이틀·4게임 배지, 우측 홈·플레이·결과 3화면 |
+
+캡처 원본은 `store-assets/_capture/`(390×844 @2x), 재생성은 아래 두 단계.
+
+```bash
+python3 tools/capture_preview.py          # 실제 플레이 → 화면 캡처(홈·플레이·결과·공유 카드·리더보드)
+python3 store-assets/render_previews.py   # HTML → 636×1048 / 1504×741 PNG
+```
+
 ## 🌐 웹 공개 배포 (GitHub Pages)
 
 | 항목 | 값 |
@@ -76,6 +95,28 @@ bash tools/deploy_pages.sh                                  # 빌드 → gh-page
 
 `tools/deploy_pages.sh`가 `npm run build` → `dist/`+`.nojekyll` 커밋 → `gh-pages` 강제 푸시까지 처리한다.
 Pages 반영은 보통 30~60초이며, `https://api.github.com/repos/mspetter0/tossgame/pages`의 `status`가 `built`가 되면 반영 완료다.
+
+## 🪟 Microsoft Store (MSIX · PWA) 준비
+
+같은 웹앱을 **Microsoft Store에 PWA(MSIX)로 출시**할 수 있게 PWA 요건을 갖추고, 등록에 필요한 선언 정보를 정리했다.
+자세한 절차·복사용 입력값은 **`MS_STORE_GUIDE.md`** 에 있다.
+
+| 항목 | 위치 |
+| --- | --- |
+| 웹 앱 매니페스트 | `public/manifest.webmanifest` (이름·start_url `./`·standalone·192/512 아이콘·maskable·가로/세로 스크린샷) |
+| 서비스 워커 | `public/sw.js` (앱 셸 프리캐시 + 오프라인 폴백) · 등록은 `index.html` 인라인 스크립트 |
+| 아이콘 | `public/icons/` — `tools/make_pwa_icons.py` 로 `store-assets/logo_600x600.png` 에서 생성 |
+| 개인정보 처리방침 | `public/privacy.html` → https://mspetter0.github.io/tossgame/privacy.html |
+| 스토어 스크린샷 | `store-assets/ms-appwindow/` (1920×1080 · 1366×768 · 1080×1920) — `tools/capture_store_wide.py` |
+| 스토어 로고·와이드 타일 | `store-assets/ms-icons/` — `store-assets/render_ms_icons.py` |
+| PWABuilder 옵션 파일 | `store-assets/msix-options.json` |
+| PWA 요건 검증 | `python3 tools/verify_pwa.py https://mspetter0.github.io/tossgame/` (28항목) |
+
+### 데스크톱·설치형 앱에서 달라지는 것
+
+- 700px 이상 넓은 창에서는 세로 화면을 **중앙의 둥근 창**으로 보여 준다(`styles/desktop.css`). 폰·앱인토스 웹뷰는 그대로다.
+- 설치형 앱(PWA·MSIX)에는 광고 지면이 없으므로, '실수 방어 쉴드'·'15초 보너스 타임'을 누르면 **바로 지급**하고 문구도 "광고" 대신 "무료/누르면"으로 바뀐다(`lib/reward.ts`).
+  브라우저 미리보기에서는 기존처럼 3초 광고 시뮬레이션이 보이고, 앱인토스에서는 실제 보상형 광고가 나온다.
 
 ## 실행
 
