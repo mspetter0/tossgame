@@ -1,0 +1,24 @@
+{
+  "name": "brain-pulse-60",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "브레인 펄스 60 — 60초 두뇌·순발력 챌린지 (앱인토스 미니앱)",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5191",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 5192"
+  },
+  "dependencies": {
+    "@apps-in-toss/web-framework": "^3.12.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}
