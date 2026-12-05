@@ -47,6 +47,26 @@
 | 세로 고정 | `Screen.setOrientation({ type: 'portrait' })` |
 | 금지 항목 | `eval`·`iframe`·외부 도메인 이동 없음, CSR 정적 빌드, 번들 수 MB 이내 |
 
+## 🌐 웹 공개 배포 (GitHub Pages)
+
+| 항목 | 값 |
+| --- | --- |
+| 저장소 | https://github.com/mspetter0/tossgame (Public) |
+| 라이브 URL | **https://mspetter0.github.io/tossgame/** |
+| 배포 방식 | `main` = 소스, `gh-pages` = `dist/` 빌드 산출물 (+`.nojekyll`) · Pages 소스 `gh-pages / (root)` |
+| base 경로 | `vite.config.ts`의 `base: './'` — `/tossgame/` 서브패스와 `.ait` 번들 양쪽에서 그대로 동작 |
+
+### 소스 수정 후 재배포
+
+```bash
+cd projects/toss-brain-challenge
+git add -A && git commit -m "..." && git push origin main   # 소스
+bash tools/deploy_pages.sh                                  # 빌드 → gh-pages 강제 푸시
+```
+
+`tools/deploy_pages.sh`가 `npm run build` → `dist/`+`.nojekyll` 커밋 → `gh-pages` 강제 푸시까지 처리한다.
+Pages 반영은 보통 30~60초이며, `https://api.github.com/repos/mspetter0/tossgame/pages`의 `status`가 `built`가 되면 반영 완료다.
+
 ## 실행
 
 ```bash
