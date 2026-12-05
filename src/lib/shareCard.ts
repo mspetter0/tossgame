@@ -22,18 +22,74 @@ function roundRect(
   ctx.closePath();
 }
 
-function spacedText(
+const FONT_FAMILY = 'Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+const FONT_PROBE = 'BRAIN PULSE 60 NEW BEST 평균 이상 순발력 집중력 기억력 계산력 0123456789';
+
+function font(weight: number, size: number): string {
+  return `${weight} ${size}px ${FONT_FAMILY}`;
+}
+
+/**
+ * 캔버스에 쓰기 전에 필요한 웨이트/크기의 Pretendard 페이스를 확실히 로드한다.
+ * `document.fonts.ready`만 기다리면 아직 요청되지 않은 웨이트는 빠져 있어
+ * iOS WebView에서 시스템 폰트로 대체되며 자간·굵기가 들쭉날쭉해진다.
+ */
+async function ensureCanvasFonts(): Promise<void> {
+  if (typeof document === 'undefined' || !('fonts' in document)) return;
+  try {
+    await Promise.all(
+      [400, 600, 700, 800].map((weight) =>
+        document.fonts.load(`${weight} 40px Pretendard`, FONT_PROBE),
+      ),
+    );
+    await document.fonts.ready;
+  } catch {
+    /* 폰트 로딩을 기다리지 못해도 기본 폰트로 그린다 */
+  }
+}
+
+/** 자간(tracking)을 포함한 문자열의 실제 폭 */
+function measureTracked(ctx: CanvasRenderingContext2D, text: string, tracking: number): number {
+  const chars = Array.from(text);
+  let width = 0;
+  for (let i = 0; i < chars.length; i += 1) {
+    width += ctx.measureText(chars[i]).width;
+    if (i < chars.length - 1) width += tracking;
+  }
+  return width;
+}
+
+/**
+ * 자간이 들어간 텍스트를 정렬 위치에 맞춰 그린다.
+ *
+ * - `ctx.letterSpacing`은 iOS WebView에서 지원이 빠지거나 마지막 글자 뒤에
+ *   여백이 남는 버그가 있어 쓰지 않고, 글자마다 직접 배치한다.
+ * - 글자별 fillText는 `textAlign`에 그대로 영향을 받으므로 반드시 'left'로
+ *   고정한 뒤 커서를 왼쪽부터 전진시킨다. (예전에는 'right' 상태에서 그려
+ *   NEW BEST의 N·E가 겹쳤다.)
+ * - 마지막 글자 뒤에는 자간을 넣지 않아 정렬 기준점이 어긋나지 않게 한다.
+ */
+function drawTracked(
   ctx: CanvasRenderingContext2D,
   text: string,
-  x: number,
+  anchorX: number,
   y: number,
-  spacing: number,
-): void {
-  let cursor = x;
-  for (const ch of text) {
-    ctx.fillText(ch, cursor, y);
-    cursor += ctx.measureText(ch).width + spacing;
+  tracking: number,
+  align: 'left' | 'center' | 'right' = 'left',
+): number {
+  const chars = Array.from(text);
+  const width = measureTracked(ctx, text, tracking);
+  const prevAlign = ctx.textAlign;
+  ctx.textAlign = 'left';
+  let cursor =
+    align === 'right' ? anchorX - width : align === 'center' ? anchorX - width / 2 : anchorX;
+  for (let i = 0; i < chars.length; i += 1) {
+    ctx.fillText(chars[i], cursor, y);
+    cursor += ctx.measureText(chars[i]).width;
+    if (i < chars.length - 1) cursor += tracking;
   }
+  ctx.textAlign = prevAlign;
+  return width;
 }
 
 const BAR_META: Array<{ label: string; key: RoundId; a: string; b: string }> = [
@@ -44,13 +100,7 @@ const BAR_META: Array<{ label: string; key: RoundId; a: string; b: string }> = [
 ];
 
 export async function renderShareCard(result: RunResult, runnerTag: string): Promise<string> {
-  if (typeof document !== 'undefined' && 'fonts' in document) {
-    try {
-      await document.fonts.ready;
-    } catch {
-      /* 폰트 로딩을 기다리지 못해도 기본 폰트로 그린다 */
-    }
-  }
+  await ensureCanvasFonts();
   const canvas = document.createElement('canvas');
   canvas.width = W;
   canvas.height = H;
@@ -94,16 +144,13 @@ export async function renderShareCard(result: RunResult, runnerTag: string): Pro
     ctx.stroke();
   }
 
-  const font = (weight: number, size: number) =>
-    `${weight} ${size}px Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif`;
-
   // 헤더
+  ctx.textBaseline = 'alphabetic';
   ctx.fillStyle = '#6AA8FF';
   ctx.font = font(700, 30);
-  ctx.textBaseline = 'alphabetic';
-  spacedText(ctx, 'BRAIN PULSE 60', 84, 132, 7);
+  drawTracked(ctx, 'BRAIN PULSE 60', 84, 132, 7, 'left');
 
-  ctx.fillStyle = 'rgba(255,255,255,.42)';
+  ctx.fillStyle = 'rgba(255,255,255,.45)';
   ctx.font = font(600, 26);
   ctx.textAlign = 'right';
   const d = new Date(result.playedAt);
@@ -112,12 +159,12 @@ export async function renderShareCard(result: RunResult, runnerTag: string): Pro
     W - 84,
     132,
   );
+  ctx.textAlign = 'left';
   if (result.isNewBest) {
     ctx.fillStyle = '#FFD76A';
     ctx.font = font(800, 24);
-    spacedText(ctx, 'NEW BEST', W - 84 - 116, 186, 4);
+    drawTracked(ctx, 'NEW BEST', W - 84, 186, 3, 'right');
   }
-  ctx.textAlign = 'left';
 
   // 등급 링
   const cx = W / 2;
@@ -150,14 +197,14 @@ export async function renderShareCard(result: RunResult, runnerTag: string): Pro
   ctx.textBaseline = 'middle';
   ctx.fillText(grade.label, cx, cy - 8);
 
-  ctx.fillStyle = 'rgba(255,255,255,.55)';
+  ctx.fillStyle = 'rgba(255,255,255,.62)';
   ctx.font = font(600, 24);
   ctx.fillText(grade.title, cx, cy + 76);
   ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';
 
   // 점수
-  ctx.fillStyle = 'rgba(255,255,255,.5)';
+  ctx.fillStyle = 'rgba(255,255,255,.58)';
   ctx.font = font(600, 26);
   ctx.textAlign = 'center';
   ctx.fillText('오늘의 두뇌 점수', cx, 606);
@@ -179,7 +226,7 @@ export async function renderShareCard(result: RunResult, runnerTag: string): Pro
   // 백분위 배지
   const badgeText = `오늘 상위 ${result.percentile}%`;
   ctx.font = font(700, 34);
-  const bw = ctx.measureText(badgeText).width + 76;
+  const bw = ctx.measureText(badgeText).width + 80;
   const bh = 76;
   const bx = cx - bw / 2;
   const by = 792;
@@ -199,7 +246,7 @@ export async function renderShareCard(result: RunResult, runnerTag: string): Pro
   ctx.textAlign = 'left';
   for (const meta of BAR_META) {
     const score = result.rounds.find((x) => x.id === meta.key)?.score ?? 0;
-    ctx.fillStyle = 'rgba(255,255,255,.72)';
+    ctx.fillStyle = 'rgba(255,255,255,.84)';
     ctx.font = font(600, 28);
     ctx.fillText(meta.label, barLeft, y);
     ctx.textAlign = 'right';
@@ -232,11 +279,12 @@ export async function renderShareCard(result: RunResult, runnerTag: string): Pro
   ctx.lineTo(W - 84, 1236);
   ctx.stroke();
 
-  ctx.fillStyle = 'rgba(255,255,255,.5)';
+  ctx.fillStyle = 'rgba(255,255,255,.62)';
   ctx.font = font(600, 26);
+  ctx.textAlign = 'left';
   ctx.fillText('60초 두뇌·순발력 챌린지', 84, 1284);
   ctx.textAlign = 'right';
-  ctx.fillStyle = 'rgba(255,255,255,.34)';
+  ctx.fillStyle = 'rgba(255,255,255,.46)';
   ctx.fillText(`러너 #${runnerTag} · 앱인토스`, W - 84, 1284);
   ctx.textAlign = 'left';
 
