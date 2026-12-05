@@ -8,11 +8,17 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait",
   "theme_color": "#070B14",
   "background_color": "#070B14",
-  "categories": ["games", "education"],
+  "categories": [
+    "games",
+    "education"
+  ],
   "icons": [
     {
       "src": "./icons/icon-192.png",
@@ -60,6 +66,27 @@
       "type": "image/jpeg",
       "form_factor": "wide",
       "label": "결과 — 점수·등급·영역별 두뇌 리포트"
+    },
+    {
+      "src": "./screenshots/store-1080x1920-home.jpg",
+      "sizes": "1080x1920",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "홈 — 오늘의 최고 기록과 60초 챌린지 시작"
+    },
+    {
+      "src": "./screenshots/store-1080x1920-play.jpg",
+      "sizes": "1080x1920",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "플레이 — 색깔 함정 스테이지"
+    },
+    {
+      "src": "./screenshots/store-1080x1920-result.jpg",
+      "sizes": "1080x1920",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "결과 — S+ 등급 두뇌 리포트"
     }
   ],
   "shortcuts": [
@@ -69,5 +96,6 @@
       "description": "홈에서 60초 챌린지를 바로 시작합니다",
       "url": "./?from=shortcut"
     }
-  ]
+  ],
+  "prefer_related_applications": false
 }

@@ -26,5 +26,17 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <!-- PWA 서비스 워커 등록 (설치형 앱·오프라인 셸). 앱인토스 웹뷰에서는 하지 않는다. -->
+    <script>
+      (function () {
+        if (!('serviceWorker' in navigator)) return;
+        if (window.ReactNativeWebView) return;
+        var isSecure = location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+        if (!isSecure) return;
+        addEventListener('load', function () {
+          navigator.serviceWorker.register(new URL('sw.js', document.baseURI).href, { scope: './' }).catch(function () {});
+        });
+      })();
+    </script>
   </body>
 </html>
