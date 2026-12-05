@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @font-face {
+        font-family: 'Pretendard';
+        src: url('../src/assets/fonts/Pretendard-Regular.woff2') format('woff2');
+        font-weight: 400;
+      }
+      @font-face {
+        font-family: 'Pretendard';
+        src: url('../src/assets/fonts/Pretendard-SemiBold.woff2') format('woff2');
+        font-weight: 600;
+      }
+      @font-face {
+        font-family: 'Pretendard';
+        src: url('../src/assets/fonts/Pretendard-Bold.woff2') format('woff2');
+        font-weight: 700 900;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1932px; height: 828px; overflow: hidden; }
+      body {
+        font-family: 'Pretendard', -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        background: #05080f;
+      }
+      .canvas {
+        position: relative;
+        width: 1932px;
+        height: 828px;
+        overflow: hidden;
+        background:
+          radial-gradient(86% 120% at 4% -10%, rgba(49, 130, 246, 0.38), transparent 58%),
+          radial-gradient(70% 120% at 100% 0%, rgba(160, 141, 255, 0.26), transparent 56%),
+          radial-gradient(80% 90% at 62% 130%, rgba(46, 224, 166, 0.16), transparent 62%),
+          linear-gradient(180deg, #0a1324 0%, #070b14 54%, #04070d 100%);
+      }
+      .grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+        background-size: 54px 54px;
+        mask-image: radial-gradient(86% 74% at 34% 40%, #000 18%, transparent 78%);
+        -webkit-mask-image: radial-gradient(86% 74% at 34% 40%, #000 18%, transparent 78%);
+      }
+      .row {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        height: 828px;
+        padding: 0 84px;
+        gap: 64px;
+      }
+
+      /* ---------- left ---------- */
+      .left {
+        width: 992px;
+        flex: 0 0 auto;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+      }
+      .brand-mark {
+        position: relative;
+        width: 82px;
+        height: 82px;
+        border-radius: 26px;
+        background: linear-gradient(145deg, #6aa8ff, #1b64da);
+        box-shadow: 0 18px 40px -16px rgba(49, 130, 246, 0.95), inset 0 0 0 1px rgba(255,255,255,.22);
+        display: grid;
+        place-items: center;
+      }
+      .brand-mark::after {
+        content: '';
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 0 0 9px rgba(255, 255, 255, 0.24);
+      }
+      .brand-name {
+        font-size: 92px;
+        font-weight: 900;
+        letter-spacing: -3.4px;
+        line-height: 1;
+        color: #f5f8ff;
+      }
+      .brand-name em {
+        font-style: normal;
+        color: #6aa8ff;
+        margin-left: 12px;
+      }
+      .sub {
+        margin-top: 22px;
+        margin-left: 104px;
+        font-size: 44px;
+        font-weight: 700;
+        letter-spacing: -1.2px;
+        color: #c8d3e6;
+      }
+      .sub b {
+        color: #2ee0a6;
+        font-weight: 800;
+      }
+      .games {
+        display: grid;
+        grid-template-columns: 488px 488px;
+        gap: 16px;
+        margin-top: 40px;
+      }
+      .game {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        height: 106px;
+        padding: 0 22px;
+        border-radius: 26px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.03));
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 22px 44px -30px #000;
+      }
+      .game-icon {
+        width: 62px;
+        height: 62px;
+        flex: 0 0 auto;
+        border-radius: 19px;
+        display: grid;
+        place-items: center;
+        border: 1px solid;
+        background: var(--soft);
+        color: var(--accent);
+      }
+      .game-icon svg { width: 30px; height: 30px; }
+      .game-text { display: flex; flex-direction: column; gap: 4px; }
+      .game-name { font-size: 30px; font-weight: 800; letter-spacing: -0.7px; color: #f5f8ff; }
+      .game-name i {
+        font-style: normal;
+        font-size: 22px;
+        font-weight: 800;
+        color: var(--accent);
+        margin-right: 10px;
+      }
+      .game-tag { font-size: 21px; font-weight: 600; color: #94a3bd; }
+
+      .pills {
+        display: flex;
+        gap: 12px;
+        margin-top: 34px;
+        margin-left: 2px;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        height: 52px;
+        padding: 0 22px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.055);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 23px;
+        font-weight: 700;
+        color: #c8d3e6;
+        letter-spacing: -0.4px;
+      }
+      .pill .dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #2ee0a6;
+        box-shadow: 0 0 12px #2ee0a6;
+      }
+      .pill.blue .dot { background: #6aa8ff; box-shadow: 0 0 12px #6aa8ff; }
+      .pill.violet .dot { background: #a08dff; box-shadow: 0 0 12px #a08dff; }
+
+      /* ---------- right card ---------- */
+      .card-wrap { position: relative; width: 700px; height: 704px; flex: 0 0 auto; }
+      .card-glow {
+        position: absolute;
+        inset: -60px;
+        background: radial-gradient(50% 50% at 50% 40%, rgba(49, 130, 246, 0.55), transparent 70%);
+        filter: blur(30px);
+      }
+      .card {
+        position: relative;
+        width: 700px;
+        height: 704px;
+        padding: 34px 34px 30px;
+        border-radius: 42px;
+        background: linear-gradient(180deg, rgba(24, 36, 60, 0.98), rgba(10, 17, 30, 0.99));
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 60px 120px -50px #000, inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        display: flex;
+        flex-direction: column;
+      }
+      .card-head { display: flex; align-items: flex-end; justify-content: space-between; }
+      .kicker {
+        font-size: 15px;
+        font-weight: 800;
+        letter-spacing: 3.4px;
+        color: #7d8ca7;
+      }
+      .card-title { margin-top: 8px; font-size: 29px; font-weight: 800; letter-spacing: -0.8px; color: #f5f8ff; }
+      .live {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 18px;
+        font-weight: 700;
+        color: #94a3bd;
+      }
+      .live .d { width: 9px; height: 9px; border-radius: 50%; background: #2ee0a6; box-shadow: 0 0 10px #2ee0a6; }
+
+      .top-row { display: flex; align-items: center; gap: 26px; margin-top: 26px; }
+      .grade {
+        position: relative;
+        width: 168px;
+        height: 168px;
+        flex: 0 0 auto;
+        border-radius: 50%;
+        border: 4px solid rgba(124, 255, 201, 0.85);
+        background: radial-gradient(circle at 40% 30%, rgba(46, 224, 166, 0.22), rgba(8, 16, 26, 0.9) 70%);
+        box-shadow: 0 0 44px rgba(46, 224, 166, 0.45), inset 0 0 30px rgba(46, 224, 166, 0.16);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      .grade b {
+        font-size: 84px;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -3px;
+        background: linear-gradient(180deg, #ffffff, #2ee0a6);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .grade span { margin-top: 8px; font-size: 17px; font-weight: 800; color: #7cffc9; letter-spacing: -0.3px; }
+      .score-block { display: flex; flex-direction: column; }
+      .score-line { display: flex; align-items: baseline; gap: 10px; }
+      .score-num {
+        font-size: 96px;
+        font-weight: 900;
+        letter-spacing: -4px;
+        line-height: 1;
+        color: #fff;
+        font-feature-settings: 'tnum' 1;
+      }
+      .score-max { font-size: 25px; font-weight: 700; color: #94a3bd; }
+      .rank-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        height: 48px;
+        padding: 0 20px;
+        margin-top: 14px;
+        border-radius: 999px;
+        background: rgba(49, 130, 246, 0.16);
+        border: 1px solid rgba(106, 168, 255, 0.42);
+        font-size: 22px;
+        font-weight: 700;
+        color: #c8d3e6;
+      }
+      .rank-pill b { color: #8ec2ff; font-weight: 800; }
+      .rank-pill svg { width: 22px; height: 22px; color: #8ec2ff; }
+
+      .body-row { display: flex; align-items: center; gap: 18px; margin-top: 18px; }
+      .radar { width: 316px; height: 316px; flex: 0 0 auto; }
+      .radar-label { font-size: 5.1px; font-weight: 700; fill: #a9b7cd; letter-spacing: 0.05px; }
+      .bars { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+      .bar-row { display: flex; flex-direction: column; gap: 9px; }
+      .bar-head { display: flex; align-items: baseline; gap: 8px; }
+      .bar-head .name { font-size: 20px; font-weight: 800; color: #f5f8ff; }
+      .bar-head .cmt { font-size: 16px; font-weight: 600; color: #7d8ca7; }
+      .bar-head .val { margin-left: auto; font-size: 21px; font-weight: 800; color: #f5f8ff; font-feature-settings: 'tnum' 1; }
+      .bar-track { height: 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.09); overflow: hidden; }
+      .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--a), var(--b)); box-shadow: 0 0 14px var(--g); }
+      .note {
+        margin-top: auto;
+        padding-top: 18px;
+        border-top: 1px solid rgba(255, 255, 255, 0.09);
+        font-size: 20px;
+        font-weight: 600;
+        color: #94a3bd;
+        letter-spacing: -0.3px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="canvas">
+      <div class="grid"></div>
+      <div class="row">
+        <div class="left">
+          <div class="brand">
+            <span class="brand-mark"></span>
+            <span class="brand-name">브레인 펄스<em>60</em></span>
+          </div>
+          <div class="sub"><b>60초</b> 두뇌·순발력 챌린지</div>
+
+          <div class="games">
+            <div class="game" style="--accent:#2ee0a6;--soft:rgba(46,224,166,.13)">
+              <span class="game-icon" style="border-color:rgba(46,224,166,.35)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M13 2 4.5 13.5H11l-1 8.5 8.5-11.5H12l1-8.5Z" />
+                </svg>
+              </span>
+              <span class="game-text">
+                <span class="game-name"><i>1</i>순간 반응</span>
+                <span class="game-tag">초록불에만 탭</span>
+              </span>
+            </div>
+            <div class="game" style="--accent:#ffb020;--soft:rgba(255,176,32,.13)">
+              <span class="game-icon" style="border-color:rgba(255,176,32,.35)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 21a9 9 0 1 1 9-9c0 2.2-1.8 3-3.5 3H16a2 2 0 0 0-1.4 3.4c.5.5.4 1.4-.2 1.9-.7.5-1.6.7-2.4.7Z" />
+                  <circle cx="8" cy="10" r="1.2" fill="currentColor" stroke="none" />
+                  <circle cx="12" cy="7.5" r="1.2" fill="currentColor" stroke="none" />
+                  <circle cx="16" cy="10" r="1.2" fill="currentColor" stroke="none" />
+                </svg>
+              </span>
+              <span class="game-text">
+                <span class="game-name"><i>2</i>색깔 함정</span>
+                <span class="game-tag">글자 말고 색</span>
+              </span>
+            </div>
+            <div class="game" style="--accent:#a08dff;--soft:rgba(160,141,255,.13)">
+              <span class="game-icon" style="border-color:rgba(160,141,255,.35)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3.5" y="3.5" width="7" height="7" rx="2" />
+                  <rect x="13.5" y="3.5" width="7" height="7" rx="2" />
+                  <rect x="3.5" y="13.5" width="7" height="7" rx="2" />
+                  <rect x="13.5" y="13.5" width="7" height="7" rx="2" />
+                </svg>
+              </span>
+              <span class="game-text">
+                <span class="game-name"><i>3</i>순간 기억</span>
+                <span class="game-tag">순서대로 따라 누르기</span>
+              </span>
+            </div>
+            <div class="game" style="--accent:#3ec9f7;--soft:rgba(62,201,247,.13)">
+              <span class="game-icon" style="border-color:rgba(62,201,247,.35)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4.5" y="2.5" width="15" height="19" rx="3" />
+                  <path d="M8 7h8M8 12h2M14 12h2M8 16.5h2M14 16.5h2" />
+                </svg>
+              </span>
+              <span class="game-text">
+                <span class="game-name"><i>4</i>스피드 암산</span>
+                <span class="game-tag">빠르게 정답 찾기</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="pills">
+            <span class="pill"><span class="dot"></span>4스테이지 · 15초씩</span>
+            <span class="pill blue"><span class="dot"></span>매일 자정 랭킹 갱신</span>
+            <span class="pill violet"><span class="dot"></span>실수 방어 쉴드</span>
+          </div>
+        </div>
+
+        <div class="card-wrap">
+          <div class="card-glow"></div>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="kicker">RESULT</div>
+                <div class="card-title">오늘의 두뇌 리포트</div>
+              </div>
+              <span class="live"><span class="d"></span>오늘 43명 참여</span>
+            </div>
+
+            <div class="top-row">
+              <div class="grade">
+                <b>A</b>
+                <span>날카로운 두뇌</span>
+              </div>
+              <div class="score-block">
+                <div class="score-line">
+                  <span class="score-num">298</span>
+                  <span class="score-max">/ 460점</span>
+                </div>
+                <span class="rank-pill">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" />
+                    <path d="M7 5.5H4.5V7A3.5 3.5 0 0 0 8 10.5M17 5.5h2.5V7A3.5 3.5 0 0 1 16 10.5" />
+                    <path d="M12 14v4M8.5 21h7" />
+                  </svg>
+                  오늘 <b>상위 5.0%</b> · 3위
+                </span>
+              </div>
+            </div>
+
+            <div class="body-row" style="margin-top:14px">
+              <svg class="radar" viewBox="0 0 100 100" fill="none">
+                <polygon points="50.0,42.0 58.0,50.0 50.0,58.0 42.0,50.0" stroke="rgba(255,255,255,.11)" stroke-width="0.5" />
+                <polygon points="50.0,34.0 66.0,50.0 50.0,66.0 34.0,50.0" stroke="rgba(255,255,255,.11)" stroke-width="0.5" />
+                <polygon points="50.0,26.0 74.0,50.0 50.0,74.0 26.0,50.0" stroke="rgba(255,255,255,.11)" stroke-width="0.5" />
+                <polygon points="50.0,18.0 82.0,50.0 50.0,82.0 18.0,50.0" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.11)" stroke-width="0.5" />
+                <line x1="50" y1="50" x2="50" y2="18" stroke="rgba(255,255,255,.1)" stroke-width="0.5" />
+                <line x1="50" y1="50" x2="82" y2="50" stroke="rgba(255,255,255,.1)" stroke-width="0.5" />
+                <line x1="50" y1="50" x2="50" y2="82" stroke="rgba(255,255,255,.1)" stroke-width="0.5" />
+                <line x1="50" y1="50" x2="18" y2="50" stroke="rgba(255,255,255,.1)" stroke-width="0.5" />
+                <polygon points="50.0,23.8 75.0,50.0 50.0,74.3 30.2,50.0" fill="rgba(73,149,255,.28)" stroke="#6AA8FF" stroke-width="1.5" stroke-linejoin="round" />
+                <circle cx="50.0" cy="23.8" r="1.7" fill="#EAF2FF" />
+                <circle cx="75.0" cy="50.0" r="1.7" fill="#EAF2FF" />
+                <circle cx="50.0" cy="74.3" r="1.7" fill="#EAF2FF" />
+                <circle cx="30.2" cy="50.0" r="1.7" fill="#EAF2FF" />
+                <text class="radar-label" x="50.0" y="9.4" text-anchor="middle">순발력</text>
+                <text class="radar-label" x="93.0" y="52.4" text-anchor="start">집중력</text>
+                <text class="radar-label" x="50.0" y="95.4" text-anchor="middle">기억력</text>
+                <text class="radar-label" x="7.0" y="52.4" text-anchor="end">계산력</text>
+              </svg>
+              <div class="bars">
+                <div class="bar-row">
+                  <div class="bar-head"><span class="name">반응</span><span class="cmt">빠른 손</span><span class="val">82</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:82%;--a:#2EE0A6;--b:#7CFFC9;--g:rgba(46,224,166,.5)"></div></div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-head"><span class="name">색깔</span><span class="cmt">집중 유지</span><span class="val">78</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:78%;--a:#FFB020;--b:#FFD76A;--g:rgba(255,176,32,.5)"></div></div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-head"><span class="name">기억</span><span class="cmt">안정적</span><span class="val">76</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:76%;--a:#A08DFF;--b:#C9B8FF;--g:rgba(160,141,255,.5)"></div></div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-head"><span class="name">암산</span><span class="cmt">정확함</span><span class="val">62</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:62%;--a:#3EC9F7;--b:#8FE9FF;--g:rgba(62,201,247,.5)"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="note">안정적인 두뇌 회전이에요. 한 판만 더 돌리면 등급이 바뀔 수 있어요.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

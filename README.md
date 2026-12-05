@@ -38,7 +38,7 @@
 
 | 가이드 항목 | 구현 위치 |
 | --- | --- |
-| Safe Area / 상단 우측 닫기 버튼 침범 금지 | `styles/base.css`의 `env(safe-area-inset-*)`, 모든 상단 바에 `--toss-gutter: 62px` 예약 |
+| Safe Area / 상단 우측 캡슐(··· \| X) 침범 금지 | `styles/base.css`의 `env(safe-area-inset-*)`, 모든 상단 헤더에 `--toss-capsule-w: 108px` · `--toss-capsule-h: 44px` 예약 (실측 캡슐 약 81×32px + 우측 여백 10px → 안전 여백 108×44) |
 | 사운드 On/Off + 백그라운드 즉시 정지·복귀 | `lib/audio.ts` (Web Audio 합성), `visibilitychange`·`pagehide` 처리 |
 | 사용자 식별·저장소 | `toss/sdkAdapter.ts` — `User.getAnonymousKey`(러너 태그) + `Storage`, 웹은 `localStorage` 폴백 |
 | 종료 확인 모달 / 뒤로가기 | `graniteEvent('backEvent')` → `ExitDialog` |
@@ -46,6 +46,16 @@
 | 햅틱 | `Device.triggerHaptic` (정답 tap / 오답 error / 완료 success) |
 | 세로 고정 | `Screen.setOrientation({ type: 'portrait' })` |
 | 금지 항목 | `eval`·`iframe`·외부 도메인 이동 없음, CSR 정적 빌드, 번들 수 MB 이내 |
+
+## 🎨 스토어 등록 자산
+
+앱인토스 콘솔 2단계(카테고리 및 노출)에 필요한 이미지. `store-assets/`에 HTML 원본과 렌더 스크립트가 있고,
+`python3 store-assets/render_assets.py`로 다시 만들 수 있다(Playwright 1932×828 → LANCZOS 1/2 축소).
+
+| 파일 | 규격 | 내용 |
+| --- | --- | --- |
+| `store-assets/logo_600x600.png` | 600×600 PNG | 앱 로고 — 토스 블루 오브 + `60` + 민트 펄스 라인, 궤도 링 |
+| `store-assets/thumbnail_1932x828.png` | 1932×828 PNG | 노출 썸네일 — 브랜드·`60초 두뇌·순발력 챌린지` + 4개 미니게임 카드 + 두뇌 리포트 카드(등급 A·298점·상위 5%·레이더·영역별 바) |
 
 ## 🌐 웹 공개 배포 (GitHub Pages)
 

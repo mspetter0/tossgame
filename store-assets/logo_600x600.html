@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @font-face {
+        font-family: 'Pretendard';
+        src: url('../src/assets/fonts/Pretendard-Regular.woff2') format('woff2');
+        font-weight: 400;
+      }
+      @font-face {
+        font-family: 'Pretendard';
+        src: url('../src/assets/fonts/Pretendard-SemiBold.woff2') format('woff2');
+        font-weight: 600;
+      }
+      @font-face {
+        font-family: 'Pretendard';
+        src: url('../src/assets/fonts/Pretendard-Bold.woff2') format('woff2');
+        font-weight: 700 900;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 600px; height: 600px; overflow: hidden; }
+      body {
+        font-family: 'Pretendard', -apple-system, sans-serif;
+        background: #05080f;
+        -webkit-font-smoothing: antialiased;
+      }
+      .canvas {
+        position: relative;
+        width: 600px;
+        height: 600px;
+        overflow: hidden;
+        background:
+          radial-gradient(120% 100% at 22% 6%, rgba(49, 130, 246, 0.42), transparent 62%),
+          radial-gradient(90% 80% at 92% 4%, rgba(160, 141, 255, 0.26), transparent 60%),
+          radial-gradient(100% 90% at 50% 112%, rgba(46, 224, 166, 0.18), transparent 64%),
+          linear-gradient(180deg, #0b1526 0%, #070b14 52%, #04070d 100%);
+      }
+      .grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+        background-size: 50px 50px;
+        mask-image: radial-gradient(72% 62% at 50% 44%, #000 24%, transparent 82%);
+        -webkit-mask-image: radial-gradient(72% 62% at 50% 44%, #000 24%, transparent 82%);
+      }
+      .stage {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .orb {
+        position: relative;
+        width: 424px;
+        height: 424px;
+        border-radius: 50%;
+        background:
+          radial-gradient(circle at 34% 24%, #8cc0ff 0%, #4a93ff 22%, #2c78ee 48%, #1a52bd 74%, #0d2c6b 100%);
+        box-shadow:
+          0 40px 100px -34px rgba(49, 130, 246, 1),
+          0 0 0 1.5px rgba(255, 255, 255, 0.2) inset,
+          0 -30px 70px -34px rgba(255, 255, 255, 0.6) inset;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .orb::after {
+        content: '';
+        position: absolute;
+        left: 16%;
+        right: 16%;
+        top: 5%;
+        height: 30%;
+        border-radius: 50%;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0));
+        filter: blur(12px);
+      }
+      .ring {
+        position: absolute;
+        border-radius: 50%;
+        border: 1.5px solid rgba(140, 185, 255, 0.2);
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+      }
+      .r1 { width: 484px; height: 484px; border-color: rgba(140, 185, 255, 0.26); }
+      .r2 { width: 546px; height: 546px; border-color: rgba(140, 185, 255, 0.16); }
+      
+      .num-wrap {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: -6px;
+      }
+      .num {
+        font-size: 236px;
+        font-weight: 900;
+        letter-spacing: -10px;
+        line-height: 0.96;
+        color: #ffffff;
+        text-shadow: 0 8px 30px rgba(6, 18, 44, 0.55);
+        font-feature-settings: 'tnum' 1;
+      }
+      .pulse {
+        width: 190px;
+        height: 44px;
+        margin-top: 8px;
+        filter: drop-shadow(0 0 10px rgba(46, 224, 166, 0.85));
+      }
+    </style>
+  </head>
+  <body>
+    <div class="canvas">
+      <div class="grid"></div>
+      <div class="stage">
+        <div class="ring r2"></div>
+        <div class="ring r1"></div>
+        <div class="orb">
+          <div class="num-wrap">
+            <div class="num">60</div>
+            <svg class="pulse" viewBox="0 0 200 48" fill="none">
+              <path
+                d="M4 30H58L68 12L80 40L90 20L98 30H196"
+                stroke="#2EE0A6"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
