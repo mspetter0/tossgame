@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import { ROUNDS } from '../game/types';
 import type { Profile } from '../lib/profile';
 import { percentileTop, todayKey } from '../lib/score';
+import { rewardNeedsAd } from '../lib/reward';
 import { ROUND_ICONS, IconFlame, IconShield, IconSoundOff, IconSoundOn, IconTrophy, IconChevron, IconPlay } from '../components/Icons';
 
 interface Props {
@@ -48,6 +49,7 @@ export default function HomeScreen({
   const todayBest = profile.todayBest[key] ?? 0;
   const topPercent = todayBest > 0 ? percentileTop(todayBest) : null;
   const hasShield = profile.shieldDate === key;
+  const shieldGate = rewardNeedsAd() ? '광고 보면 1회 방어' : '누르면 바로 1회 방어';
 
   return (
     <div className="screen home">
@@ -192,7 +194,7 @@ export default function HomeScreen({
                 </>
               ) : (
                 <>
-                  <b>실수 방어 쉴드</b> · 광고 보면 1회 방어
+                  <b>실수 방어 쉴드</b> · {shieldGate}
                 </>
               )}
             </span>

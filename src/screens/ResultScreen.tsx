@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { RunResult } from '../game/types';
 import { ROUNDS } from '../game/types';
 import { commentFor, gradeOf } from '../lib/score';
+import { rewardNeedsAd } from '../lib/reward';
 import type { RankEntry } from '../lib/score';
 import { IconChevron, IconFlame, IconHome, IconShare, IconSpark, IconTrophy } from '../components/Icons';
 
@@ -257,7 +258,7 @@ export default function ResultScreen({
       <div className="result-actions">
         {bonusAvailable && (
           <button type="button" className="btn bonus-btn" onClick={onBonus}>
-            <span className="btn-badge">광고</span>
+            <span className="btn-badge">{rewardNeedsAd() ? '광고' : '무료'}</span>
             15초 보너스 타임
             <IconSpark style={{ width: 17, height: 17 }} />
           </button>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><style>
+html,body { width:1920px; height:1080px; overflow:hidden; }
+.canvas { position:relative; width:1920px; height:1080px; overflow:hidden; --accent:#FFB020; }
+
+@font-face { font-family:'Pretendard'; src:url('file:///workspace/projects/toss-brain-challenge/src/assets/fonts/Pretendard-Regular.woff2') format('woff2'); font-weight:400; }
+@font-face { font-family:'Pretendard'; src:url('file:///workspace/projects/toss-brain-challenge/src/assets/fonts/Pretendard-SemiBold.woff2') format('woff2'); font-weight:600; }
+@font-face { font-family:'Pretendard'; src:url('file:///workspace/projects/toss-brain-challenge/src/assets/fonts/Pretendard-Bold.woff2') format('woff2'); font-weight:700 900; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo',sans-serif;
+  -webkit-font-smoothing:antialiased; background:#05080f; }
+
+.bg { position:absolute; inset:0;
+  background:
+    radial-gradient(78% 52% at 50% -6%, rgba(49,130,246,.30), transparent 62%),
+    radial-gradient(60% 40% at 104% 76%, rgba(160,141,255,.17), transparent 66%),
+    radial-gradient(52% 38% at -4% 64%, rgba(46,224,166,.10), transparent 62%),
+    linear-gradient(178deg,#0a1426 0%,#070c17 56%,#05080f 100%); }
+.grid { position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.042) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.042) 1px, transparent 1px);
+  background-size:34px 34px;
+  -webkit-mask-image:radial-gradient(74% 64% at 50% 32%, #000 8%, transparent 84%);
+  mask-image:radial-gradient(74% 64% at 50% 32%, #000 8%, transparent 84%); }
+
+.head { position:absolute; left:40px; right:40px; top:26px; height:24px;
+  display:flex; align-items:center; justify-content:space-between; }
+.brand { display:flex; align-items:center; gap:9px; }
+.mark { width:24px; height:24px; border-radius:8px;
+  background:linear-gradient(145deg,#6aa8ff,#1b64da);
+  box-shadow:0 6px 16px -6px rgba(49,130,246,.95), inset 0 0 0 1px rgba(255,255,255,.26);
+  display:grid; place-items:center; }
+.mark::after { content:''; width:8px; height:8px; border-radius:50%; background:#fff;
+  box-shadow:0 0 0 3px rgba(255,255,255,.22); }
+.brand b { font-size:14.5px; font-weight:700; color:rgba(255,255,255,.80); letter-spacing:.1px; }
+.dots { display:flex; align-items:center; gap:5px; }
+.dots i { display:block; width:5px; height:5px; border-radius:99px; background:rgba(255,255,255,.20); }
+.dots i.on { width:15px; background:var(--accent); box-shadow:0 0 10px var(--accent); }
+
+.copy { position:absolute; left:40px; right:40px; top:68px; }
+.kicker { font-size:12.5px; font-weight:700; letter-spacing:2.6px; color:var(--accent); opacity:.96; }
+h1 { margin-top:9px; font-size:43px; line-height:1.19; font-weight:800;
+  letter-spacing:-1.7px; color:#ffffff; }
+h1 span { display:block; }
+h1 .soft { color:#c2d1e6; }
+h1 .ac { color:var(--accent); }
+
+.stage { position:absolute; left:0; right:0; top:216px; display:flex; justify-content:center; }
+.halo { position:absolute; left:50%; top:250px; width:560px; height:600px; transform:translateX(-50%);
+  background:radial-gradient(50% 50% at 50% 50%, rgba(49,130,246,.32), transparent 70%);
+  filter:blur(20px); }
+.phone { position:relative; width:384px; height:812.4px; border-radius:46px; padding:8px;
+  background:linear-gradient(158deg,#22324f 0%,#0d1524 44%,#070c15 100%);
+  box-shadow:0 0 0 1px rgba(255,255,255,.13), 0 34px 70px -28px rgba(0,0,0,.95),
+             0 0 70px rgba(49,130,246,.20), inset 0 1px 0 rgba(255,255,255,.22); }
+.phone img { display:block; width:368px; height:796.4px; border-radius:38px; }
+
+
+.row { position:absolute; inset:0; display:flex; align-items:center;
+  justify-content:space-between; padding:0 92px; gap:40px; }
+.left { width:660px; flex:0 0 auto; }
+.lbrand { display:flex; align-items:center; gap:15px; margin-bottom:34px; }
+.lbrand .mark2 { width:46px; height:46px; border-radius:14px;
+  background:linear-gradient(145deg,#6aa8ff,#1b64da);
+  box-shadow:0 12px 26px -10px rgba(49,130,246,.95), inset 0 0 0 1px rgba(255,255,255,.26);
+  display:grid; place-items:center; }
+.lbrand .mark2::after { content:''; width:15px; height:15px; border-radius:50%; background:#fff;
+  box-shadow:0 0 0 5px rgba(255,255,255,.22); }
+.lbrand b { font-size:25px; font-weight:800; letter-spacing:-.8px; color:rgba(255,255,255,.86); }
+.lbrand b em { font-style:normal; color:var(--accent); margin-left:5px; }
+.kicker { font-size:17px; font-weight:700; letter-spacing:3.4px; color:var(--accent); }
+h1 { margin-top:18px; font-size:70px; line-height:1.16; font-weight:800;
+  letter-spacing:-2.8px; color:#ffffff; }
+h1 span { display:block; }
+h1 .soft { color:#c2d1e6; }
+h1 .ac { color:var(--accent); }
+.lsub { margin-top:26px; font-size:24px; font-weight:600; line-height:1.5;
+  letter-spacing:-.5px; color:#94a3bd; }
+.pills { display:flex; flex-wrap:wrap; gap:10px; margin-top:36px; }
+.pill { display:inline-flex; align-items:center; gap:8px; height:44px; padding:0 18px; border-radius:999px;
+  background:rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.11);
+  font-size:17px; font-weight:700; color:#c8d3e6; letter-spacing:-.3px; }
+.pill .dt { width:7px; height:7px; border-radius:50%; background:#2ee0a6; box-shadow:0 0 10px #2ee0a6; }
+.pill.amber .dt { background:#ffb020; box-shadow:0 0 10px #ffb020; }
+.pill.violet .dt { background:#a08dff; box-shadow:0 0 10px #a08dff; }
+.pill.blue .dt { background:#6aa8ff; box-shadow:0 0 10px #6aa8ff; }
+
+.shots { position:relative; display:flex; align-items:center; gap:24px; }
+.shot { position:relative; width:300px; height:650px; border-radius:34px; padding:6px;
+  background:linear-gradient(158deg,#22324f 0%,#0d1524 44%,#070c15 100%);
+  box-shadow:0 0 0 1px rgba(255,255,255,.12), 0 30px 60px -26px rgba(0,0,0,.95),
+             0 0 60px rgba(49,130,246,.16), inset 0 1px 0 rgba(255,255,255,.2); }
+.shot img { display:block; width:288px; height:638px; border-radius:28px; object-fit:cover; }
+.shot.mid { transform:translateY(-16px); width:316px; height:684px;
+  box-shadow:0 0 0 1px rgba(255,255,255,.16), 0 34px 68px -24px rgba(0,0,0,.95),
+             0 0 70px rgba(49,130,246,.24), inset 0 1px 0 rgba(255,255,255,.24); }
+.shot.mid img { width:304px; height:672px; }
+.halo2 { position:absolute; left:50%; top:50%; width:1040px; height:720px; transform:translate(-50%,-50%);
+  background:radial-gradient(50% 50% at 50% 50%, rgba(49,130,246,.26), transparent 70%); filter:blur(26px); }
+
+</style></head><body><div class="canvas">
+<div class="bg"></div><div class="grid"></div>
+
+<div class="row">
+  <div class="left">
+    <div class="lbrand"><span class="mark2"></span><b>브레인 펄스<em>60</em></b></div>
+    <div class="kicker">4 STAGES · 15 SECONDS EACH</div>
+    <h1><span class="soft">네 가지 두뇌 자극,</span><span class="ac">정확히 60초</span></h1>
+    <div class="lsub">초록불 반응 · 색깔 함정 · 순서 기억 · 스피드 암산<br>스테이지가 바뀌어도 타이머는 멈추지 않습니다</div>
+    <div class="pills"><span class="pill "><span class="dt"></span>순간 반응</span><span class="pill amber"><span class="dt"></span>색깔 함정</span><span class="pill violet"><span class="dt"></span>순간 기억</span><span class="pill blue"><span class="dt"></span>스피드 암산</span></div>
+  </div>
+  <div class="shots"><div class="halo2"></div><div class="shot"><img src="file:///workspace/projects/toss-brain-challenge/store-assets/_capture/play_reflex.png"></div><div class="shot mid"><img src="file:///workspace/projects/toss-brain-challenge/store-assets/_capture/play_stroop.png"></div><div class="shot"><img src="file:///workspace/projects/toss-brain-challenge/store-assets/_capture/play_math.png"></div></div>
+</div>
+</div></body></html>

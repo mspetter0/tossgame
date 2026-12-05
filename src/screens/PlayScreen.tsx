@@ -10,6 +10,7 @@ import SpeedQuiz from '../rounds/SpeedQuiz';
 import { ROUND_ICONS } from '../components/Icons';
 import { clamp } from '../lib/score';
 import { bridge } from '../toss/sdkAdapter';
+import { rewardNeedsAd } from '../lib/reward';
 
 interface Props {
   shield: boolean;
@@ -328,7 +329,12 @@ export default function PlayScreen({ shield, onFinish, onRequestExit, onToast }:
                   type="button"
                   className="link-btn"
                   onClick={() => {
-                    if (!shieldLeft) onToast('쉴드는 홈에서 광고를 보고 준비할 수 있어요');
+                    if (!shieldLeft)
+                      onToast(
+                        rewardNeedsAd()
+                          ? '쉴드는 홈에서 광고를 보고 준비할 수 있어요'
+                          : '쉴드는 홈에서 준비할 수 있어요',
+                      );
                   }}
                 >
                   {active.tag}

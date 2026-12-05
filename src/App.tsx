@@ -12,6 +12,7 @@ import { audio } from './lib/audio';
 import { ROUNDS } from './game/types';
 import type { RoundId, RunResult } from './game/types';
 import { dailyBots, gradeOf, myRank, percentileTop, rankWithMe, todayKey } from './lib/score';
+import { rewardIsFree } from './lib/reward';
 import { renderShareCard, shareMessage } from './lib/shareCard';
 
 type ScreenName = 'home' | 'play' | 'result' | 'bonus';
@@ -132,6 +133,8 @@ export default function App() {
         showToast('지금은 광고를 불러올 수 없어요. 잠시 후 다시 시도해 주세요.');
         return false;
       }
+      // 설치형 앱(MSIX·PWA)에는 광고 지면이 없다 — 미리보기 시뮬레이션 없이 바로 지급
+      if (rewardIsFree()) return true;
       setAd(kind);
       return new Promise<boolean>((resolve) => {
         adResolve.current = resolve;

@@ -1,0 +1,35 @@
+/* ============================================================
+   데스크톱 · PWA(Windows MSIX) 프레젠테이션
+   ------------------------------------------------------------
+   이 게임은 세로 460px 고정 레이아웃이다. 폰·앱인토스 웹뷰
+   (폭 460px 이하)에서는 지금까지와 똑같이 보이고, 넓은 창에서만
+   앱을 "중앙에 놓인 둥근 창"처럼 보여 준다.
+   Microsoft Store 스크린샷 규격(1366×768 이상 가로)에서 화면이
+   좌우로 비어 보이지 않게 하려는 목적이며, UI 구성·조작은 그대로다.
+   ============================================================ */
+@media (min-width: 700px) {
+  body {
+    background:
+      radial-gradient(68% 60% at 50% -12%, rgba(49, 130, 246, 0.2), transparent 70%),
+      radial-gradient(52% 52% at 102% 104%, rgba(160, 141, 255, 0.12), transparent 70%),
+      radial-gradient(46% 46% at -2% 100%, rgba(46, 224, 166, 0.08), transparent 70%),
+      #03060c;
+  }
+
+  #root {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .app {
+    height: min(940px, calc(100dvh - 56px));
+    flex: 0 0 auto;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 32px;
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.4),
+      0 60px 140px -60px rgba(49, 130, 246, 0.6),
+      0 40px 90px -50px rgba(0, 0, 0, 0.95);
+  }
+}

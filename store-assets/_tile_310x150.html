@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><style>
+@font-face { font-family:'Pretendard'; src:url('file:///workspace/projects/toss-brain-challenge/src/assets/fonts/Pretendard-SemiBold.woff2') format('woff2'); font-weight:600; }
+@font-face { font-family:'Pretendard'; src:url('file:///workspace/projects/toss-brain-challenge/src/assets/fonts/Pretendard-Bold.woff2') format('woff2'); font-weight:800; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html,body { width:930px; height:450px; overflow:hidden; background:#070b14; }
+.tile { position:relative; width:100%; height:100%; display:flex; align-items:center; gap:26px; padding:0 34px;
+  background:
+    radial-gradient(120% 150% at 0% -20%, rgba(49,130,246,.42), transparent 62%),
+    radial-gradient(90% 120% at 106% 120%, rgba(160,141,255,.22), transparent 66%),
+    linear-gradient(158deg,#0b1426 0%,#070c17 58%,#05080f 100%); }
+.tile::after { content:''; position:absolute; inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+                   linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size:26px 26px; opacity:.5;
+  -webkit-mask-image:radial-gradient(70% 80% at 50% 40%, #000 10%, transparent 88%);
+  mask-image:radial-gradient(70% 80% at 50% 40%, #000 10%, transparent 88%); }
+.mark { position:relative; z-index:2; width:258px; height:258px; border-radius:78px;
+  background:linear-gradient(145deg,#6aa8ff,#1b64da); display:grid; place-items:center;
+  box-shadow:0 42px 90px -36px rgba(49,130,246,.95), inset 0 0 0 1px rgba(255,255,255,.28); }
+.mark i { width:90px; height:90px; border-radius:50%; background:#fff;
+  box-shadow:0 0 0 27px rgba(255,255,255,.24); }
+.copy { position:relative; z-index:2; font-family:'Pretendard',sans-serif; }
+.copy b { display:block; font-size:93px; font-weight:800; letter-spacing:-3px; color:#f5f8ff; line-height:1.05; }
+.copy b em { font-style:normal; color:#6aa8ff; margin-left:9px; }
+.copy span { display:block; margin-top:30px; font-size:45px; font-weight:600; letter-spacing:-.2px; color:#2ee0a6; }
+</style></head><body>
+<div class="tile"><div class="mark"><i></i></div>
+  <div class="copy"><b>브레인 펄스<em>60</em></b><span>60초 두뇌·순발력 챌린지</span></div>
+</div></body></html>
