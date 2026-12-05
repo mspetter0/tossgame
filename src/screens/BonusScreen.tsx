@@ -70,7 +70,7 @@ export default function BonusScreen({ onFinish }: Props) {
   return (
     <div className="screen bonus">
       <div className="bonus-head">
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        <div className="bonus-head-top">
           <span className="bonus-kicker">BONUS TIME</span>
           <button
             type="button"
@@ -84,7 +84,7 @@ export default function BonusScreen({ onFinish }: Props) {
             </svg>
           </button>
         </div>
-        <div style={{ display: 'flex', alignItems: 'flex-end', gap: 10 }}>
+        <div style={{ display: 'flex', alignItems: 'flex-end', gap: 10, marginTop: 8 }}>
           <div>
             <div className="bonus-title">15초 보너스 타임</div>
             <div className="bonus-sub">정답마다 점수가 더해져요 · 최대 +60점</div>

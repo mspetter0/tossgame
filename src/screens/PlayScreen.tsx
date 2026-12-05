@@ -234,13 +234,21 @@ export default function PlayScreen({ shield, onFinish, onRequestExit, onToast }:
             <span className="hud-index">STAGE {roundIndex + 1}</span>
             <span className="hud-name">{ROUNDS[roundIndex].name}</span>
           </div>
-          <div className="hud-right">
+        </div>
+        {/* 점수·타이머는 캡슐(··· | X) 아래 줄에 따로 놓아 겹치지 않게 한다 */}
+        <div className="hud-meta">
+          <span className="hud-meta-item">
+            <span className="hud-meta-label">점수</span>
             <span className="hud-score mono">
               {liveScore}
               <small>점</small>
             </span>
-            <span className={`hud-clock ${secondsLeft <= 5 ? 'is-urgent' : ''}`}>{secondsLeft}</span>
-          </div>
+          </span>
+          <span className={`hud-timer ${secondsLeft <= 5 ? 'is-urgent' : ''}`}>
+            <span className="hud-meta-label">남은 시간</span>
+            <span className="hud-clock mono">{secondsLeft}</span>
+            <small className="hud-unit">초</small>
+          </span>
         </div>
         <div className="timer-track" aria-hidden>
           {ROUNDS.map((r, i) => (

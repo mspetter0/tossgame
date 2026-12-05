@@ -53,8 +53,13 @@
 
   --sat: env(safe-area-inset-top, 0px);
   --sab: env(safe-area-inset-bottom, 0px);
-  /* 토스 내비게이션 바의 우측 상단 닫기 버튼을 침범하지 않기 위한 예약 폭 */
-  --toss-gutter: 62px;
+  /* 토스 미니앱 상단 우측에 항상 떠 있는 네이티브 캡슐(··· | X) 예약 영역.
+     실측(2026-12-05 IMG_3596): 캡슐 폭 약 81px + 우측 여백 10px → 약 91px.
+     기기·버전 편차를 감안해 폭 108px, 높이 44px을 안전 여백으로 잡는다. */
+  --toss-capsule-w: 108px;
+  --toss-capsule-h: 44px;
+  /* 예전 이름 호환 */
+  --toss-gutter: var(--toss-capsule-w);
 
   --shadow-card: 0 18px 40px -24px rgba(0, 0, 0, 0.9);
   --font: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic',
@@ -178,7 +183,8 @@ p {
   gap: 10px;
   height: 58px;
   padding: 6px 18px 2px;
-  padding-right: calc(18px + var(--toss-gutter));
+  /* 상단 우측 토스 캡슐 자리는 어떤 화면에서도 비워 둔다 */
+  padding-right: calc(18px + var(--toss-capsule-w));
 }
 
 .brand {

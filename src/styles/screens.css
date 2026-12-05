@@ -11,7 +11,7 @@
 }
 .home > .topbar {
   padding-left: 20px;
-  padding-right: calc(20px + var(--toss-gutter));
+  padding-right: calc(20px + var(--toss-capsule-w));
 }
 .home-scroll {
   padding: 0 20px 6px;
@@ -337,14 +337,49 @@
 .play-head {
   flex: 0 0 auto;
   padding-top: 2px;
-  padding-right: var(--toss-gutter);
 }
 
 .hud-row {
   display: flex;
   align-items: center;
   gap: 10px;
-  height: 42px;
+  /* 1줄: 나가기 + 스테이지 배지만 두고, 우측 상단 토스 캡슐 자리는 통째로 비운다 */
+  min-height: calc(var(--toss-capsule-h) + 2px);
+  padding-right: var(--toss-capsule-w);
+}
+
+/* 2줄: 캡슐 아래로 내려온 점수·타이머 (전체 폭 사용 가능) */
+.hud-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 30px;
+  margin-top: 2px;
+  padding: 0 1px;
+}
+.hud-meta-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+}
+.hud-meta-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.hud-timer {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 1px 0;
+}
+.hud-unit {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink-3);
 }
 
 .hud-stage {
@@ -370,19 +405,13 @@
   color: var(--ink);
   white-space: nowrap;
 }
-.hud-right {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
 .hud-score {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 800;
-  letter-spacing: -0.3px;
+  letter-spacing: -0.4px;
   color: var(--ink);
-  min-width: 44px;
-  text-align: right;
+  min-width: 22px;
+  font-variant-numeric: tabular-nums;
 }
 .hud-score small {
   font-size: 10px;
@@ -391,17 +420,21 @@
   margin-left: 2px;
 }
 .hud-clock {
-  font-size: 22px;
+  font-size: 21px;
   font-weight: 800;
-  letter-spacing: -0.8px;
+  letter-spacing: -0.9px;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
-  min-width: 30px;
+  min-width: 26px;
   text-align: right;
 }
-.hud-clock.is-urgent {
+.hud-timer.is-urgent .hud-clock {
   color: var(--rose);
   animation: clockBeat 0.9s ease-in-out infinite;
+}
+.hud-timer.is-urgent .hud-meta-label,
+.hud-timer.is-urgent .hud-unit {
+  color: rgba(255, 111, 139, 0.85);
 }
 @keyframes clockBeat {
   0%,
@@ -972,7 +1005,7 @@
 }
 .result > .topbar {
   padding-left: 2px;
-  padding-right: var(--toss-gutter);
+  padding-right: var(--toss-capsule-w);
   height: 54px;
 }
 
@@ -1428,7 +1461,14 @@
   padding: 0 18px calc(14px + var(--sab));
 }
 .bonus-head {
-  padding-right: var(--toss-gutter);
+  padding-right: 0;
+}
+.bonus-head-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: calc(var(--toss-capsule-h) + 2px);
+  padding-right: var(--toss-capsule-w);
 }
 .bonus-kicker {
   display: inline-flex;
@@ -1559,5 +1599,29 @@
   .app {
     border-left: 1px solid rgba(255, 255, 255, 0.06);
     border-right: 1px solid rgba(255, 255, 255, 0.06);
+  }
+}
+
+/* 좁은 기기: 캡슐 자리(108px)를 지키면서 브랜드 영역을 줄인다 */
+@media (max-width: 380px) {
+  .home > .topbar {
+    padding-left: 16px;
+    padding-right: calc(16px + var(--toss-capsule-w));
+    gap: 8px;
+  }
+  .brand-name {
+    font-size: 13px;
+  }
+  .brand-sub {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+  .topbar-actions {
+    gap: 6px;
+  }
+  .topbar-actions .icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
   }
 }
