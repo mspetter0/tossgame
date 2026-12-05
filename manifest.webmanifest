@@ -1,0 +1,101 @@
+{
+  "id": "./",
+  "name": "브레인 펄스 60",
+  "short_name": "브레인펄스60",
+  "description": "60초 동안 순발력·집중력·기억력·계산력을 시험하는 두뇌 챌린지. 매일 점수를 갱신하고 백분위 랭킹에 도전하세요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "theme_color": "#070B14",
+  "background_color": "#070B14",
+  "categories": [
+    "games",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./screenshots/store-1920x1080-home.jpg",
+      "sizes": "1920x1080",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "홈 — 오늘의 최고 기록과 60초 챌린지 시작"
+    },
+    {
+      "src": "./screenshots/store-1920x1080-play.jpg",
+      "sizes": "1920x1080",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "플레이 — 4개 스테이지 15초씩, 정확히 60초"
+    },
+    {
+      "src": "./screenshots/store-1366x768-result.jpg",
+      "sizes": "1366x768",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "결과 — 점수·등급·영역별 두뇌 리포트"
+    },
+    {
+      "src": "./screenshots/store-1080x1920-home.jpg",
+      "sizes": "1080x1920",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "홈 — 오늘의 최고 기록과 60초 챌린지 시작"
+    },
+    {
+      "src": "./screenshots/store-1080x1920-play.jpg",
+      "sizes": "1080x1920",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "플레이 — 색깔 함정 스테이지"
+    },
+    {
+      "src": "./screenshots/store-1080x1920-result.jpg",
+      "sizes": "1080x1920",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "결과 — S+ 등급 두뇌 리포트"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "바로 시작",
+      "short_name": "시작",
+      "description": "홈에서 60초 챌린지를 바로 시작합니다",
+      "url": "./?from=shortcut"
+    }
+  ],
+  "prefer_related_applications": false
+}
